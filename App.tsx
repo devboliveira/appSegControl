@@ -1,20 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import "react-native-url-polyfill/auto";
+import "react-native-get-random-values";
+import Routes from './src/routes/index.routes';
+import { StatusBar } from "expo-status-bar";
+import { NavigationContainer } from '@react-navigation/native';
+import { useOnlineSync } from "./src/hooks/useOnlineSync";
+import { useEffect } from "react";
+import { initRealtimeSync } from "./src/services/realtimeSync";
 
 export default function App() {
+
+  const isOnline = useOnlineSync();
+
+  useEffect(() => {
+    // inicializa o realtime quando o app inicia
+    initRealtimeSync();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <StatusBar style='light'/>
+      <Routes />
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
